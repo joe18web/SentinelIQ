@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -16,9 +17,10 @@ DEFAULT_DB = Path("data") / "sentineliq.sqlite3"
 
 
 class Database:
-    def __init__(self, path: Path = DEFAULT_DB) -> None:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        self.path = path
+    def __init__(self, path: Path | None = None) -> None:
+        configured_path = os.environ.get("SENTINELIQ_DB_PATH")
+        self.path = path or (Path(configured_path) if configured_path else DEFAULT_DB)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
         self._initialize()
 
     def connect(self) -> sqlite3.Connection:

@@ -316,6 +316,16 @@ def test_sqlite_persists_events_alerts_settings_notifications_and_incidents():
             assert connection.execute("SELECT COUNT(*) FROM incidents").fetchone()[0] == 1
 
 
+def test_database_uses_configured_persistent_path(monkeypatch, tmp_path):
+    configured_path = tmp_path / "persistent" / "sentineliq.sqlite3"
+    monkeypatch.setenv("SENTINELIQ_DB_PATH", str(configured_path))
+
+    db = Database()
+
+    assert db.path == configured_path
+    assert configured_path.exists()
+
+
 def test_incident_correlation_and_csv_exports():
     event = normalize_events([{
         "event_id": "incident-event",

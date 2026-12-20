@@ -1,13 +1,8 @@
 # SentinelIQ — FOR04 Cybercrime Log Anomaly Detector
 
-Offline authentication monitoring for transparent, fictional demonstrations and
+Authentication monitoring for transparent, fictional demonstrations and
 user-supplied log analysis. The built-in examples do not monitor a real network
 and contain no real account credentials.
-
-The current checkout originally contained no application modules, so this
-change establishes the focused monitoring app rather than modifying an existing
-implementation. The broader project roadmap is not complete; see the
-[`feature checklist`](docs/feature_checklist.md).
 
 The official FOR04 statement describes suspicious account access hidden among
 ordinary logins. Its suggested features are synthetic login-log analysis,
@@ -61,6 +56,14 @@ starting SentinelIQ; if needed, stop the existing process, then launch again.
 
 The app is designed for local, offline demonstrations after dependencies have
 been installed. No external API or credentials are required.
+
+## Deploy publicly
+
+For a free public HTTPS demonstration, use the configured **Render Python Web
+Service** in [`render.yaml`](render.yaml). Beginner deployment steps, platform
+comparison, and troubleshooting are in [`docs/deployment.md`](docs/deployment.md).
+The free service's local SQLite file is ephemeral and may reset after idle
+spin-down, restart, or redeploy. A persistent disk requires a paid Render plan.
 
 ## Try the three data sources
 

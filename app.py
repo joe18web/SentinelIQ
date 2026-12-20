@@ -189,18 +189,19 @@ def set_monitor_source(mode: str, scenario: str, upload_name: str | None, upload
         if errors:
             monitor["errors"] = errors
     elif mode == "Uploaded Log Analysis":
-        monitor["pending"] = []
-        monitor["status"] = "Waiting for upload"
-    elif mode == "Uploaded Log Analysis" and upload_bytes and upload_name:
-        try:
-            events, errors = parse_uploaded_log(upload_name, upload_bytes)
-            monitor["pending"] = events
-            monitor["status"] = "Analyzed" if events else "Waiting"
-            monitor["errors"] = errors
-        except ValueError as exc:
+        if upload_bytes and upload_name:
+            try:
+                events, errors = parse_uploaded_log(upload_name, upload_bytes)
+                monitor["pending"] = events
+                monitor["status"] = "Analyzed" if events else "Waiting"
+                monitor["errors"] = errors
+            except ValueError as exc:
+                monitor["pending"] = []
+                monitor["status"] = "Invalid input"
+                monitor["errors"] = [str(exc)]
+        else:
             monitor["pending"] = []
-            monitor["status"] = "Invalid input"
-            monitor["errors"] = [str(exc)]
+            monitor["status"] = "Waiting for upload"
 
 
 def process_event(event: AuthEvent) -> Alert | None:
